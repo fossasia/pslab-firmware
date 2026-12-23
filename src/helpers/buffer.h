@@ -64,9 +64,9 @@ extern "C" {
     * 2. The number of values to be sent.
     * 
     * It does not return anything over serial.
-    * It sends an acknowledge byte (SUCCESS)
+    * It sends an acknowledge byte (SUCCESS, or FAILED if out of bounds).
     * 
-    * @return SUCCESS
+    * @return SUCCESS, or FAILED if the requested range exceeds BUFFER_SIZE.
     */
     response_t BUFFER_Fill(void);
     
@@ -79,9 +79,9 @@ extern "C" {
     * 2. The number of indices need cleared.
     *
     * It does not return anything over serial.
-    * It sends an acknowledge byte (SUCCESS)
+    * It sends an acknowledge byte (SUCCESS, or FAILED if out of bounds).
     * 
-    * @return SUCCESS
+    * @return SUCCESS, or FAILED if the requested range exceeds BUFFER_SIZE.
     */
     response_t BUFFER_Clear(void);
 
